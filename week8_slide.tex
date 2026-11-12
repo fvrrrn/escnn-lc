@@ -1,0 +1,122 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\setsansfont{DejaVu Sans}
+\setmainfont{DejaVu Sans}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+\definecolor{accent}{HTML}{5B4BDB}
+\definecolor{good}{HTML}{16845B}
+\definecolor{bad}{HTML}{C53B3B}
+\definecolor{soft}{HTML}{F2F1FA}
+\definecolor{gridgray}{HTML}{B8B8C2}
+
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{frametitle}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{cnn card}{fg=black,bg=bad!8}
+\setbeamercolor{c4 card}{fg=black,bg=good!8}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{
+  \vspace{0.25cm}
+  \insertframetitle\par
+  \vspace{0.05cm}
+  {\color{accent}\rule{\textwidth}{1.2pt}}
+}
+
+\tikzset{
+  flow/.style={-{Latex[length=2.2mm]}, line width=1.1pt, draw=accent},
+  model/.style={
+    draw=accent,
+    fill=soft,
+    rounded corners=2mm,
+    minimum width=2.0cm,
+    minimum height=0.8cm,
+    align=center,
+    font=\small\bfseries
+  },
+  result/.style={
+    rounded corners=1.5mm,
+    minimum width=1.2cm,
+    minimum height=0.55cm,
+    align=center,
+    font=\small
+  }
+}
+
+% Пиксельная L-образная фигура на сетке 6 x 6.
+% Аргумент задаёт поворот вокруг центра сетки.
+\newcommand{\pixelL}[1]{%
+  \begin{scope}[rotate around={#1:(0.6,0.6)}]
+    \fill[accent] (0.2,0.2) rectangle (0.4,1.0);
+    \fill[accent] (0.2,0.2) rectangle (1.0,0.4);
+    \draw[gridgray, line width=0.25pt, step=0.2] (0,0) grid (1.2,1.2);
+    \draw[black, line width=0.45pt] (0,0) rectangle (1.2,1.2);
+  \end{scope}%
+}
+
+\begin{document}
+
+\begin{frame}[t]{Group Equivariant Convolutional Neural Network}
+
+  \centering
+  {\small В G-CNN поворот входа предсказуемо переставляет каналы признаков:}
+
+  \vspace{0.02cm}
+  \begin{tikzpicture}[scale=1.00]
+    \begin{scope}[shift={(0,0)}]
+      \pixelL{0}
+      \node[below=1.2mm, font=\bfseries] at (0.6,0) {$0^\circ$};
+    \end{scope}
+    \begin{scope}[shift={(2.35,0)}]
+      \pixelL{90}
+      \node[below=1.2mm, font=\bfseries] at (0.6,0) {$90^\circ$};
+    \end{scope}
+    \begin{scope}[shift={(4.70,0)}]
+      \pixelL{180}
+      \node[below=1.2mm, font=\bfseries] at (0.6,0) {$180^\circ$};
+    \end{scope}
+    \begin{scope}[shift={(7.05,0)}]
+      \pixelL{270}
+      \node[below=1.2mm, font=\bfseries] at (0.6,0) {$270^\circ$};
+    \end{scope}
+  \end{tikzpicture}
+
+  \vspace{0.05cm}
+  {\scriptsize
+    \textbf{\color{accent}$C_4$}: четыре поворота квадратной сетки
+    \qquad
+    \textbf{\color{accent}$SO(2)$}: любой угол, например клетка на
+  снимке микроскопа.}
+
+  \vspace{0.10cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{beamercolorbox}[wd=\linewidth,sep=0.18cm,rounded=true]{cnn card}
+        \centering
+        {\large\bfseries\color{bad} Обычная CNN}\par
+        \vspace{0.15cm}
+        Связи между поворотами не заданы.\\[1mm]
+        {\large\color{bad}$\Phi(Rx)\;\stackrel{?}{=}\;R\Phi(x)$}
+      \end{beamercolorbox}
+    \end{column}
+
+    \begin{column}{0.485\textwidth}
+      \begin{beamercolorbox}[wd=\linewidth,sep=0.18cm,rounded=true]{c4 card}
+        \centering
+        {\large\bfseries\color{good} $C_4$-эквивариантная CNN}\par
+        \vspace{0.15cm}
+        Поворот переставляет ориентационные каналы.\\[1mm]
+        {\large\color{good}$\Phi(Rx)=R\Phi(x)$}\\[1mm]
+      \end{beamercolorbox}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+\end{document}
