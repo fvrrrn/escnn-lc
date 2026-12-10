@@ -8,7 +8,8 @@ __pycache__/
 
 # Distribution / packaging
 .Python
-build/
+/build/*
+!/build/main.pdf
 # Local experiment results, downloaded archives, and historical materials
 /artifacts/
 develop-eggs/
