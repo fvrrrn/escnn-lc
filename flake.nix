@@ -24,6 +24,7 @@
             beamer
             fontspec
             polyglossia
+            hyphen-russian
             newcomputermodern
             extsizes
             amsmath
@@ -31,6 +32,7 @@
             pgf
             enumitem
             hyperref
+            helvetic
             titlesec
             fancyhdr
           ]);

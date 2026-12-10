@@ -9,6 +9,8 @@ __pycache__/
 # Distribution / packaging
 .Python
 build/
+# Local experiment results, downloaded archives, and historical materials
+/artifacts/
 develop-eggs/
 dist/
 downloads/
@@ -154,6 +156,7 @@ activemq-data/
 .envrc
 .venv
 .direnv/
+.data/
 env/
 venv/
 ENV/
